@@ -1,0 +1,38 @@
+<app-navbar></app-navbar>
+
+<section 
+  class="w-full min-h-screen flex items-center justify-center 
+         bg-gradient-to-br from-blue-500 to-indigo-600 px-6 pt-24 overflow-hidden">
+
+  <div class="text-center max-w-2xl text-white">
+
+    <!-- Animated Heading -->
+    <h1 
+      class="text-4xl md:text-6xl font-extrabold mb-4 opacity-0 animate-fade-up"
+      style="animation-delay: 0.2s">
+      Welcome to <span class="text-yellow-300">Fun Activity</span>
+    </h1>
+
+    <!-- Animated Subtext -->
+    <p 
+      class="text-lg md:text-xl opacity-0 mb-6 animate-fade-up"
+      style="animation-delay: 0.6s">
+      You can refresh your mind with some funny memes and jokes.
+    </p>
+
+    <!-- Animated Button -->
+    <button
+      (click)="openMenu()"
+      class="opacity-0 animate-fade-up mt-4 px-10 py-3 bg-white text-blue-700 rounded-xl 
+             shadow-lg hover:scale-110 hover:bg-blue-100 transition transform duration-300"
+      style="animation-delay: 1s">
+      Get Started
+    </button>
+
+    <!-- Floating Shapes -->
+    <div class="absolute top-16 left-20 w-10 h-10 bg-white/20 rounded-full animate-float"></div>
+    <div class="absolute bottom-20 right-28 w-14 h-14 bg-yellow-300/30 rounded-full animate-float-delayed"></div>
+
+  </div>
+
+</section>

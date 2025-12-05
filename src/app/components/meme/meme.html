@@ -1,0 +1,83 @@
+<app-navbar></app-navbar>
+
+<!-- HOME BUTTON -->
+<a 
+  routerLink="/home"
+  (click)="$event.stopPropagation()"
+  class="fixed top-5 right-5 bg-white/30 text-white backdrop-blur-md font-semibold 
+         px-4 py-2 rounded-full shadow-lg hover:bg-white hover:text-blue-700 
+         hover:scale-105 transition duration-300 z-[9999]">
+  Home ⮕
+</a>
+
+<!-- FULL SCREEN PAGE -->
+<section 
+  class="w-full h-screen overflow-hidden bg-gradient-to-br from-blue-500 to-indigo-600 
+         text-white flex items-center justify-center px-10">
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl w-full h-[80vh] items-center">
+
+    <!-- ⭐ LEFT SIDE CATEGORY GRID -->
+    <div class="flex flex-col items-center justify-center text-center space-y-6">
+
+      <h1 class="text-3xl font-extrabold drop-shadow-md">
+        🎭 Meme Categories
+      </h1>
+
+      <div class="grid grid-cols-2 gap-3 w-full max-w-xs">
+        @for (cat of categories; track cat.key) {
+          <button
+            (click)="loadCategory(cat.key)"
+            class="px-4 py-2 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 
+                   hover:bg-white hover:text-blue-700 transition font-semibold shadow">
+            {{ cat.name }}
+          </button>
+        }
+      </div>
+
+    </div>
+
+    <!-- ⭐ RIGHT SIDE — MEME + UPDATED ARROWS -->
+    <div class="relative flex items-center justify-center w-full h-[60vh]">
+
+      <!-- ⭐ TOP-LEFT ARROW (slightly more up) -->
+      <button
+        (click)="previousMeme()"
+        class="absolute -top-7 left-0 w-10 h-10 flex items-center justify-center 
+               bg-white text-blue-700 rounded-full shadow-lg hover:bg-blue-50 
+               hover:scale-110 transition text-xl">
+        ←
+      </button>
+
+      <!-- ⭐ TOP-RIGHT ARROW (slightly more up) -->
+      <button
+        (click)="nextMeme()"
+        class="absolute -top-7 right-0 w-10 h-10 flex items-center justify-center 
+               bg-white text-blue-700 rounded-full shadow-lg hover:bg-blue-50 
+               hover:scale-110 transition text-xl">
+        →
+      </button>
+
+      <!-- ⭐ LOADING -->
+      @if (loading) {
+        <p class="text-yellow-300 text-lg font-semibold">Loading meme...</p>
+      }
+
+      <!-- ⭐ ERROR -->
+      @if (!loading && !memeUrl) {
+        <p class="text-red-300 text-xl font-semibold">Failed to load meme 😢</p>
+      }
+
+      <!-- ⭐ MEME IMAGE -->
+      @if (!loading && memeUrl) {
+        <img 
+          [src]="memeUrl"
+          class="rounded-xl shadow-2xl max-h-full max-w-full object-contain animate-fade-up"
+        />
+      }
+
+    </div>
+
+  </div>
+
+</section>
